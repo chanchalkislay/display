@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <title>Deliciozone – Stall Display</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --pink:       #F06292;
+      --pink-dark:  #D84070;
+      --pink-deep:  #b02d55;
+      --pink-light: #FCE4EC;
+      --pink-mid:   #f8afc7;
+      --cream:      #FFF9F4;
+      --cream2:     #FFF0E6;
+      --brown:      #5C2E0A;
+      --brown-light:#8B5030;
+      --gold:       #D4A853;
+      --green:      #25D366;
+    }
+
+```
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE CONTAINER
+═══════════════════════════════════════ */
+#carousel {
+  width: 100vw; height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.slide.active { opacity: 1; z-index: 2; }
+.slide.prev   { opacity: 0; z-index: 1; }
+
+/* ═══════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════ */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 4px;
+  background: var(--pink);
+  z-index: 999;
+  transition: none;
+  box-shadow: 0 0 12px rgba(240,98,146,0.8);
+}
+
+/* ═══════════════════════════════════════
+   SLIDE DOTS
+═══════════════════════════════════════ */
+#dots {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 999;
+}
+
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  transition: background 0.3s, transform 0.3s;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: white;
+  transform: scale(1.3);
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 1 — BRAND HERO
+═══════════════════════════════════════ */
+#slide-1 {
+  background: var(--pink-dark);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#slide-1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255,200,220,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 10% 90%, rgba(255,255,255,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 90% 10%, rgba(255,255,255,0.07) 0%, transparent 60%);
+}
+
+/* Decorative scallop rings */
+#slide-1::after {
+  content: '';
+  position: absolute;
+  width: 110vmax; height: 110vmax;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.06);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.s1-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.08);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.s1-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.s1-logo-ring {
+  width: clamp(160px, 22vw, 240px);
+  height: clamp(160px, 22vw, 240px);
+  border-radius: 50%;
+  background: var(--pink);
+  border: 6px solid rgba(255,255,255,0.25);
+  box-shadow: 0 0 0 12px rgba(255,255,255,0.08), 0 20px 80px rgba(0,0,0,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  animation: floatLogo 5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.s1-logo-ring img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+}
+
+.s1-logo-fallback {
+  font-size: clamp(4rem, 7vw, 7rem);
+}
+
+.s1-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  font-weight: 900;
+  color: white;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.2);
+}
+
+.s1-tagline {
+  font-size: clamp(0.9rem, 2vw, 1.4rem);
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 400;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.s1-pills {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.s1-pill {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: white;
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: clamp(0.72rem, 1.2vw, 0.9rem);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 2 — PRODUCTS GRID
+═══════════════════════════════════════ */
+#slide-2 {
+  background: var(--cream);
+  flex-direction: column;
+  padding: clamp(2rem, 5vh, 4rem) clamp(2rem, 5vw, 5rem);
+  justify-content: center;
+}
+
+.s2-header {
+  text-align: center;
+  margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+}
+
+.slide-eyebrow {
+  font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 0.5rem;
+}
+
+.slide-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 900;
+  color: var(--brown);
+  line-height: 1.05;
+}
+
+.slide-heading em {
+  font-style: italic;
+  color: var(--pink-dark);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+}
+
+.product-tile {
+  background: white;
+  border-radius: 20px;
+  padding: clamp(1rem, 2.5vh, 1.8rem);
+  text-align: center;
+  border: 2px solid transparent;
+  transition: border-color 0.3s, transform 0.3s;
+  box-shadow: 0 4px 20px rgba(240,98,146,0.08);
+  animation: tileIn 0.5s ease both;
+}
+
+.product-tile:nth-child(1)  { animation-delay: 0.05s; }
+.product-tile:nth-child(2)  { animation-delay: 0.10s; }
+.product-tile:nth-child(3)  { animation-delay: 0.15s; }
+.product-tile:nth-child(4)  { animation-delay: 0.20s; }
+.product-tile:nth-child(5)  { animation-delay: 0.25s; }
+.product-tile:nth-child(6)  { animation-delay: 0.30s; }
+.product-tile:nth-child(7)  { animation-delay: 0.35s; }
+.product-tile:nth-child(8)  { animation-delay: 0.40s; }
+
+.product-tile-icon {
+  font-size: clamp(2rem, 4.5vw, 3.8rem);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.product-tile-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.75rem, 1.5vw, 1.05rem);
+  font-weight: 700;
+  color: var(--brown);
+  line-height: 1.25;
+}
+
+.product-tile-badge {
+  display: inline-block;
+  margin-top: 0.4rem;
+  background: var(--pink-light);
+  color: var(--pink-deep);
+  font-size: clamp(0.55rem, 0.9vw, 0.68rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.55rem;
+  border-radius: 50px;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 3 — SPECIALITIES
+═══════════════════════════════════════ */
+#slide-3 {
+  background: var(--brown);
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 5vh, 4rem) clamp(2rem, 6vw, 6rem);
+  position: relative;
+  overflow: hidden;
+}
+
+#slide-3::before {
+  content: '';
+  position: absolute;
+  top: -20%; right: -10%;
+  width: 60vw; height: 60vw;
+  background: radial-gradient(circle, rgba(240,98,146,0.15) 0%, transparent 65%);
+  border-radius: 50%;
+}
+
+#slide-3::after {
+  content: '';
+  position: absolute;
+  bottom: -20%; left: -10%;
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(212,168,83,0.1) 0%, transparent 65%);
+  border-radius: 50%;
+}
+
+.s3-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.s3-header {
+  margin-bottom: clamp(1.5rem, 3.5vh, 3rem);
+}
+
+.s3-header .slide-eyebrow { color: var(--pink-mid); }
+
+.s3-header .slide-heading {
+  color: white;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+}
+
+.s3-header .slide-heading em { color: var(--pink-mid); }
+
+.spec-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+}
+
+.spec-tile {
+  background: rgba(255,255,255,0.07);
+  border: 1.5px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  padding: clamp(1.2rem, 3vh, 2rem) clamp(1rem, 2.5vw, 1.8rem);
+  backdrop-filter: blur(8px);
+  animation: tileIn 0.5s ease both;
+}
+
+.spec-tile:nth-child(1) { animation-delay: 0.05s; }
+.spec-tile:nth-child(2) { animation-delay: 0.12s; }
+.spec-tile:nth-child(3) { animation-delay: 0.19s; }
+.spec-tile:nth-child(4) { animation-delay: 0.26s; }
+.spec-tile:nth-child(5) { animation-delay: 0.33s; }
+.spec-tile:nth-child(6) { animation-delay: 0.40s; }
+
+.spec-tile-icon {
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.spec-tile-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.3rem;
+}
+
+.spec-tile-desc {
+  font-size: clamp(0.7rem, 1.2vw, 0.88rem);
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 4 — CHOCOLATE SPOTLIGHT
+═══════════════════════════════════════ */
+#slide-4 {
+  background: #1a0a02;
+  align-items: stretch;
+}
+
+.s4-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 6vh, 5rem) clamp(2rem, 6vw, 6rem);
+  position: relative;
+  z-index: 2;
+}
+
+#slide-4::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 55%;
+  height: 100%;
+  background: radial-gradient(ellipse 80% 70% at 30% 50%, rgba(212,168,83,0.12) 0%, transparent 70%);
+  z-index: 1;
+}
+
+.s4-eyebrow {
+  font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+}
+
+.s4-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5.5vw, 5.5rem);
+  font-weight: 900;
+  color: white;
+  line-height: 1.0;
+  margin-bottom: 1.2rem;
+}
+
+.s4-heading em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.s4-desc {
+  font-size: clamp(0.85rem, 1.6vw, 1.1rem);
+  color: rgba(255,255,255,0.65);
+  line-height: 1.75;
+  max-width: 420px;
+  margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+}
+
+.choc-variants {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.choc-variant {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.cv-dot {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cv-dot.dark  { background: #3d1f00; border: 2px solid var(--gold); }
+.cv-dot.milk  { background: #b5713a; }
+.cv-dot.white { background: #f5e6c8; }
+
+.cv-text {
+  font-size: clamp(0.8rem, 1.4vw, 1rem);
+  color: rgba(255,255,255,0.8);
+}
+
+.cv-text strong { color: white; font-weight: 600; }
+
+.s4-right {
+  width: 42%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.choc-big-emoji {
+  font-size: clamp(8rem, 18vw, 18rem);
+  animation: floatLogo 4s ease-in-out infinite;
+  filter: drop-shadow(0 20px 60px rgba(212,168,83,0.3));
+  line-height: 1;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 5 — WHY CHOOSE US
+═══════════════════════════════════════ */
+#slide-5 {
+  background: var(--pink-light);
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 5vh, 4rem) clamp(2rem, 6vw, 6rem);
+  position: relative;
+}
+
+#slide-5::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(240,98,146,0.05) 50px, rgba(240,98,146,0.05) 100px),
+    repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(240,98,146,0.05) 50px, rgba(240,98,146,0.05) 100px);
+}
+
+.s5-inner { position: relative; z-index: 2; }
+
+.s5-header {
+  text-align: center;
+  margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.8rem, 2vw, 1.4rem);
+}
+
+.why-card {
+  background: white;
+  border-radius: 20px;
+  padding: clamp(1.2rem, 2.5vh, 2rem) clamp(1rem, 2vw, 1.6rem);
+  border-left: 4px solid var(--pink);
+  box-shadow: 0 4px 25px rgba(240,98,146,0.1);
+  animation: tileIn 0.5s ease both;
+}
+
+.why-card:nth-child(1) { animation-delay: 0.05s; border-color: var(--pink); }
+.why-card:nth-child(2) { animation-delay: 0.12s; border-color: var(--gold); }
+.why-card:nth-child(3) { animation-delay: 0.19s; border-color: #25D366; }
+.why-card:nth-child(4) { animation-delay: 0.26s; border-color: #7B68EE; }
+.why-card:nth-child(5) { animation-delay: 0.33s; border-color: var(--brown-light); }
+.why-card:nth-child(6) { animation-delay: 0.40s; border-color: var(--pink-dark); }
+
+.why-icon { font-size: clamp(1.6rem, 3vw, 2.4rem); margin-bottom: 0.5rem; display: block; }
+.why-title { font-family: 'Playfair Display', serif; font-size: clamp(0.9rem, 1.7vw, 1.2rem); font-weight: 700; color: var(--brown); margin-bottom: 0.3rem; }
+.why-desc { font-size: clamp(0.68rem, 1.1vw, 0.85rem); color: var(--brown-light); line-height: 1.55; }
+
+/* ═══════════════════════════════════════
+   SLIDE 6 — CUSTOMER LOVE
+═══════════════════════════════════════ */
+#slide-6 {
+  background: var(--pink-dark);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(2rem, 6vh, 5rem) clamp(2rem, 8vw, 8rem);
+  position: relative;
+  overflow: hidden;
+}
+
+#slide-6::before {
+  content: '"';
+  font-family: 'Playfair Display', serif;
+  font-size: 40vw;
+  font-weight: 900;
+  color: rgba(255,255,255,0.04);
+  position: absolute;
+  top: -10%;
+  left: -5%;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.s6-stars {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: #FFD700;
+  letter-spacing: 0.15em;
+  margin-bottom: clamp(1rem, 2.5vh, 2rem);
+  filter: drop-shadow(0 2px 8px rgba(255,215,0,0.5));
+}
+
+.s6-quote {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 3.2vw, 2.8rem);
+  color: white;
+  line-height: 1.45;
+  max-width: 820px;
+  margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+  position: relative;
+  z-index: 2;
+}
+
+.s6-author {
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  position: relative;
+  z-index: 2;
+}
+
+.s6-rating-badge {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(1.5rem, 3vh, 2.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  color: white;
+  padding: 0.6rem 1.6rem;
+  border-radius: 50px;
+  font-size: clamp(0.8rem, 1.4vw, 1rem);
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 7 — CONTACT / ORDER
+═══════════════════════════════════════ */
+#slide-7 {
+  background: var(--cream2);
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.s7-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 6vh, 5rem) clamp(2rem, 6vw, 6rem);
+}
+
+.s7-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 900;
+  color: var(--brown);
+  line-height: 1.05;
+  margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
+}
+
+.s7-heading em { font-style: italic; color: var(--pink-dark); }
+
+.s7-sub {
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+  color: var(--brown-light);
+  line-height: 1.6;
+  max-width: 400px;
+  margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+}
+
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: white;
+  border-radius: 16px;
+  padding: 1rem 1.4rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+}
+
+.contact-card-icon {
+  width: clamp(40px, 5vw, 52px);
+  height: clamp(40px, 5vw, 52px);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  flex-shrink: 0;
+}
+
+.cc-wa  { background: #E8F5E9; }
+.cc-ig  { background: #FCE4EC; }
+.cc-ph  { background: #FFF3E0; }
+
+.contact-card-text strong {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  color: var(--brown);
+}
+
+.contact-card-text span {
+  font-size: clamp(0.75rem, 1.2vw, 0.88rem);
+  color: var(--brown-light);
+}
+
+.s7-right {
+  width: 38%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--pink-dark);
+  padding: clamp(2rem, 4vw, 4rem);
+  gap: clamp(1rem, 2.5vh, 2rem);
+}
+
+.s7-right-label {
+  font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+
+.s7-brand-big {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-weight: 900;
+  color: white;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.s7-tagline-small {
+  font-size: clamp(0.75rem, 1.3vw, 0.95rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+
+.s7-divider {
+  width: 50%;
+  height: 1px;
+  background: rgba(255,255,255,0.15);
+}
+
+.s7-serve {
+  font-size: clamp(0.85rem, 1.4vw, 1rem);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.s7-serve strong { color: white; display: block; font-size: clamp(1rem, 1.8vw, 1.3rem); font-family: 'Playfair Display', serif; }
+
+.order-now-badge {
+  background: white;
+  color: var(--pink-dark);
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
+  font-weight: 700;
+  padding: 0.7rem 2rem;
+  border-radius: 50px;
+  letter-spacing: 0.05em;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+
+@keyframes tileIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 8px 30px rgba(0,0,0,0.2), 0 0 0 0 rgba(255,255,255,0.4); }
+  50% { box-shadow: 0 8px 30px rgba(0,0,0,0.2), 0 0 0 10px rgba(255,255,255,0); }
+}
+
+@keyframes progressAnim {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* Touch hint */
+#touch-hint {
+  position: fixed;
+  bottom: 50px;
+  right: 30px;
+  color: rgba(255,255,255,0.35);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 999;
+  transition: opacity 1s;
+}
+```
+
+  </style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+
+<div id="progress-bar"></div>
+
+<!-- DOTS -->
+
+<div id="dots">
+  <div class="dot active" onclick="goTo(0)"></div>
+  <div class="dot" onclick="goTo(1)"></div>
+  <div class="dot" onclick="goTo(2)"></div>
+  <div class="dot" onclick="goTo(3)"></div>
+  <div class="dot" onclick="goTo(4)"></div>
+  <div class="dot" onclick="goTo(5)"></div>
+  <div class="dot" onclick="goTo(6)"></div>
+</div>
+
+<div id="touch-hint">Tap to advance</div>
+
+<div id="carousel">
+
+  <!-- ═══ SLIDE 1: BRAND HERO ═══ -->
+
+  <div class="slide active" id="slide-1">
+    <div class="s1-ring" style="width:90vmax;height:90vmax;"></div>
+    <div class="s1-ring" style="width:70vmax;height:70vmax;"></div>
+    <div class="s1-ring" style="width:50vmax;height:50vmax;"></div>
+    <div class="s1-content">
+      <div class="s1-logo-ring">
+        <img src="Deliciozone_Logo-no-background.png" alt="Deliciozone"
+          onerror="if(!this.dataset.e){this.dataset.e='1';this.style.display='none';this.parentNode.innerHTML='<div class=\'s1-logo-fallback\'>🍰</div>';}" />
+      </div>
+      <div class="s1-brand">Deliciozone</div>
+      <div class="s1-tagline">Handmade &nbsp;·&nbsp; With Love &nbsp;·&nbsp; Pune</div>
+      <div class="s1-pills">
+        <span class="s1-pill">🌱 100% Eggless</span>
+        <span class="s1-pill">🌾 Millet-based</span>
+        <span class="s1-pill">🍫 No Preservatives</span>
+        <span class="s1-pill">🩶 Sugar-free options</span>
+        <span class="s1-pill">🌿 Gluten-free options</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 2: PRODUCTS ═══ -->
+
+  <div class="slide" id="slide-2">
+    <div class="s2-header">
+      <div class="slide-eyebrow">Our Full Range</div>
+      <div class="slide-heading">Everything we <em>bake</em></div>
+    </div>
+    <div class="products-grid">
+      <div class="product-tile"><span class="product-tile-icon">🍫</span><div class="product-tile-name">Artisan Chocolates</div><span class="product-tile-badge">Dark · Milk · White</span></div>
+      <div class="product-tile"><span class="product-tile-icon">🧁</span><div class="product-tile-name">Millet Muffins</div><span class="product-tile-badge">Seasonal Flavours</span></div>
+      <div class="product-tile"><span class="product-tile-icon">🍪</span><div class="product-tile-name">Cookies</div><span class="product-tile-badge">GF &amp; WF options</span></div>
+      <div class="product-tile"><span class="product-tile-icon">🎂</span><div class="product-tile-name">Cakes</div><span class="product-tile-badge">Custom orders</span></div>
+      <div class="product-tile"><span class="product-tile-icon">🍮</span><div class="product-tile-name">Puddings</div><span class="product-tile-badge">Sugar-free opt</span></div>
+      <div class="product-tile"><span class="product-tile-icon">🍫</span><div class="product-tile-name">Brownies</div><span class="product-tile-badge">Fudgy &amp; Rich</span></div>
+      <div class="product-tile"><span class="product-tile-icon">🫓</span><div class="product-tile-name">Korean Buns</div><span class="product-tile-badge">Stall Favourite!</span></div>
+      <div class="product-tile"><span class="product-tile-icon">🍞</span><div class="product-tile-name">Breads &amp; Rolls</div><span class="product-tile-badge">Fresh baked</span></div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 3: SPECIALITIES ═══ -->
+
+  <div class="slide" id="slide-3">
+    <div class="s3-inner">
+      <div class="s3-header">
+        <div class="slide-eyebrow">What sets us apart</div>
+        <div class="slide-heading">Our <em>Specialities</em></div>
+      </div>
+      <div class="spec-tiles">
+        <div class="spec-tile">
+          <span class="spec-tile-icon">🌾</span>
+          <div class="spec-tile-title">Millet-Based Baking</div>
+          <div class="spec-tile-desc">Ragi, jowar, bajra replacing maida — better taste, better nutrition.</div>
+        </div>
+        <div class="spec-tile">
+          <span class="spec-tile-icon">🩶</span>
+          <div class="spec-tile-title">Diabetic Friendly</div>
+          <div class="spec-tile-desc">100% sugar-free range using monk fruit — tastes exactly like real sugar.</div>
+        </div>
+        <div class="spec-tile">
+          <span class="spec-tile-icon">🌿</span>
+          <div class="spec-tile-title">Allergen Conscious</div>
+          <div class="spec-tile-desc">Dedicated gluten-free and nut-free variants. Always eggless.</div>
+        </div>
+        <div class="spec-tile">
+          <span class="spec-tile-icon">🍫</span>
+          <div class="spec-tile-title">Fresh-Filled Chocolates</div>
+          <div class="spec-tile-desc">Centre-filled with homemade fruit &amp; flower jellies. No additives.</div>
+        </div>
+        <div class="spec-tile">
+          <span class="spec-tile-icon">🔬</span>
+          <div class="spec-tile-title">Sacred Proportions</div>
+          <div class="spec-tile-desc">Every recipe exact to the gram, every batch — guaranteed consistency.</div>
+        </div>
+        <div class="spec-tile">
+          <span class="spec-tile-icon">🏠</span>
+          <div class="spec-tile-title">Made Fresh to Order</div>
+          <div class="spec-tile-desc">Ingredients procured only after your order is placed. Always fresh.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 4: CHOCOLATE SPOTLIGHT ═══ -->
+
+  <div class="slide" id="slide-4">
+    <div class="s4-left">
+      <div class="s4-eyebrow">✦ Signature Speciality</div>
+      <div class="s4-heading">Artisan<br><em>Chocolates</em></div>
+      <div class="s4-desc">Handcrafted in small batches — each piece made with pure cocoa and filled with homemade fresh-fruit and flower jellies. No artificial flavours. No preservatives. Just pure indulgence.</div>
+      <div class="choc-variants">
+        <div class="choc-variant">
+          <div class="cv-dot dark"></div>
+          <div class="cv-text"><strong>Dark Chocolate</strong> — Plain slab or fresh-fruit center-filled</div>
+        </div>
+        <div class="choc-variant">
+          <div class="cv-dot milk"></div>
+          <div class="cv-text"><strong>Milk Chocolate</strong> — Creamy, smooth, with flower jelly centers</div>
+        </div>
+        <div class="choc-variant">
+          <div class="cv-dot white"></div>
+          <div class="cv-text"><strong>White Chocolate</strong> — Delicate &amp; indulgent, plain or filled</div>
+        </div>
+      </div>
+    </div>
+    <div class="s4-right">
+      <div class="choc-big-emoji">🍫</div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 5: WHY US ═══ -->
+
+  <div class="slide" id="slide-5">
+    <div class="s5-inner">
+      <div class="s5-header">
+        <div class="slide-eyebrow">Why customers keep coming back</div>
+        <div class="slide-heading">The <em>Deliciozone</em> Difference</div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-icon">🌱</span>
+          <div class="why-title">100% Eggless — Always</div>
+          <div class="why-desc">Every single product, by principle and conscious choice. Safe for everyone.</div>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🏆</span>
+          <div class="why-title">Consistently 5-Star Rated</div>
+          <div class="why-desc">Customers rate us 5 stars every time for taste, quality, and care.</div>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🫙</span>
+          <div class="why-title">Zero Preservatives</div>
+          <div class="why-desc">No artificial colours, flavours, or preservatives. Ever. In anything we make.</div>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">📦</span>
+          <div class="why-title">Small Batches, Big Attention</div>
+          <div class="why-desc">Every batch gets personal attention. We never mass-produce or cut corners.</div>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🎯</span>
+          <div class="why-title">Sacred Recipe Proportions</div>
+          <div class="why-desc">Exact to the gram, every time. The taste you love is always the taste you get.</div>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🌾</span>
+          <div class="why-title">Local &amp; Seasonal Ingredients</div>
+          <div class="why-desc">Sourced locally after your order. Fresher than anything off a shelf.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 6: CUSTOMER LOVE ═══ -->
+
+  <div class="slide" id="slide-6">
+    <div class="s6-stars">★★★★★</div>
+    <div class="s6-quote" id="review-quote">"I couldn't believe the millet cookies tasted better than regular maida ones. My whole family is completely hooked — we order every single week now!"</div>
+    <div class="s6-author" id="review-author">— Regular Customer, Pune</div>
+    <div class="s6-rating-badge">
+      ⭐ Rated 5 Stars · Every Single Order
+    </div>
+  </div>
+
+  <!-- ═══ SLIDE 7: ORDER / CONTACT ═══ -->
+
+  <div class="slide" id="slide-7">
+    <div class="s7-left">
+      <div class="s7-heading">Order<br>your <em>favourites</em></div>
+      <div class="s7-sub">We bake fresh only after your order is confirmed. Place your order at least 24–48 hours in advance. Gifting &amp; bulk orders very welcome!</div>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-card-icon cc-wa">💬</div>
+          <div class="contact-card-text">
+            <strong>WhatsApp</strong>
+            <span>+91 97710 17500</span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon cc-ig">📸</div>
+          <div class="contact-card-text">
+            <strong>Instagram</strong>
+            <span>@deliciozone</span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon cc-ph">📞</div>
+          <div class="contact-card-text">
+            <strong>Call Us</strong>
+            <span>+91 97710 17500</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="s7-right">
+      <div class="s7-right-label">Serving Pune with love since day one</div>
+      <div class="s7-brand-big">Delicio<br>zone</div>
+      <div class="s7-tagline-small">Handmade · With Love</div>
+      <div class="s7-divider"></div>
+      <div class="s7-serve">
+        <strong>📍 Pune, Maharashtra</strong>
+        Fresh baked to order<br>Eggless · Millet · Sugar-free
+      </div>
+      <div class="order-now-badge">🍰 Ask us anything!</div>
+    </div>
+  </div>
+
+</div><!-- end carousel -->
+
+<script>
+  const SLIDES = document.querySelectorAll('.slide');
+  const DOTS   = document.querySelectorAll('.dot');
+  const BAR    = document.getElementById('progress-bar');
+  const HINT   = document.getElementById('touch-hint');
+  const DURATION = 6000; // ms per slide
+
+  let current = 0;
+  let timer   = null;
+  let barAnim = null;
+  let hintTimer = setTimeout(() => { HINT.style.opacity = '0'; }, 4000);
+
+  // Reviews for slide 6 — cycles through on each visit
+  const reviews = [
+    { q: '"I couldn\'t believe the millet cookies tasted better than regular maida ones. My whole family is hooked — we order every week now!"', a: '— Regular Customer, Pune' },
+    { q: '"The sugar-free brownies are a revelation. My diabetic mother can finally enjoy desserts without worry. Tastes exactly like the real thing."', a: '— Customer, Pune' },
+    { q: '"The center-filled chocolates with fresh fruit jelly are absolutely divine. You can taste the care and freshness in every piece."', a: '— Gifting Customer, Pune' },
+  ];
+  let reviewIdx = 0;
+
+  function goTo(index) {
+    SLIDES[current].classList.remove('active');
+    SLIDES[current].classList.add('prev');
+    setTimeout(() => SLIDES[current < SLIDES.length ? current : 0]?.classList.remove('prev'), 1000);
+
+    current = index % SLIDES.length;
+
+    SLIDES[current].classList.add('active');
+
+    DOTS.forEach((d, i) => d.classList.toggle('active', i === current));
+
+    // If going to review slide, cycle the review
+    if (current === 5) {
+      const r = reviews[reviewIdx % reviews.length];
+      document.getElementById('review-quote').textContent = r.q;
+      document.getElementById('review-author').textContent = r.a;
+      reviewIdx++;
+    }
+
+    // Progress bar restart
+    BAR.style.transition = 'none';
+    BAR.style.width = '0%';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        BAR.style.transition = `width ${DURATION}ms linear`;
+        BAR.style.width = '100%';
+      });
+    });
+
+    clearTimeout(timer);
+    timer = setTimeout(() => goTo(current + 1), DURATION);
+  }
+
+  // Touch / tap to advance
+  let touchStartX = 0;
+  document.getElementById('carousel').addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  document.getElementById('carousel').addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) < 10) {
+      goTo(current + 1);
+    } else if (dx < -30) {
+      goTo(current + 1);
+    } else if (dx > 30) {
+      goTo(current === 0 ? SLIDES.length - 1 : current - 1);
+    }
+  }, { passive: true });
+
+  // Click to advance on desktop
+  document.getElementById('carousel').addEventListener('click', () => goTo(current + 1));
+
+  // Screen Wake Lock — keeps iPad screen on
+  async function keepAwake() {
+    try {
+      if ('wakeLock' in navigator) {
+        await navigator.wakeLock.request('screen');
+      }
+    } catch (e) { /* silently fail */ }
+  }
+  keepAwake();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAwake(); });
+
+  // Start
+  goTo(0);
+</script>
+
+</body>
+</html>
